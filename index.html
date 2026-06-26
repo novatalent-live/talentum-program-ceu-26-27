@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talentum Business 2026/27 — CEU San Pablo × Nova</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal:          #0EB0A4;
+      --teal-light:    #14d4c6;
+      --teal-dark:     #0a8a80;
+      --gold:          #D4A017;
+      --gold-light:    #f0bb2a;
+      --gold-dark:     #a07a10;
+      --bg-primary:    #090E12;
+      --bg-secondary:  #0f1920;
+      --bg-card:       #131C24;
+      --bg-card-hover: #1a2633;
+      --text-primary:  #ffffff;
+      --text-secondary:#a0aeb8;
+      --text-muted:    #6b7a86;
+      --border:        rgba(255,255,255,0.06);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 18px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(9,14,18,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-sep { color: var(--text-muted); font-size: 13px; }
+    .nav-img-ceu { height: 22px; width: auto; filter: brightness(0) invert(1); opacity: 0.85; }
+    .nav-img-nova { height: 22px; width: auto; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted); text-decoration: none;
+      font-size: 13px; font-weight: 500; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+    @media (max-width: 800px) { .nav-links { display: none; } }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      padding: 140px 40px 100px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -150px; left: 50%; transform: translateX(-50%);
+      width: 900px; height: 900px;
+      background: radial-gradient(circle, rgba(14,176,164,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-logos {
+      display: flex; align-items: center; gap: 20px;
+      margin-bottom: 40px;
+      animation: fadeInUp 0.5s ease 0s both;
+    }
+    .hero-img-ceu { height: 34px; width: auto; filter: brightness(0) invert(1); opacity: 0.9; }
+    .hero-img-nova { height: 34px; width: auto; }
+    .hero-logos-sep {
+      font-family: 'DM Sans', sans-serif; font-size: 22px; font-weight: 300;
+      color: var(--text-muted);
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(14,176,164,0.08); border: 1px solid rgba(14,176,164,0.2);
+      border-radius: 100px; padding: 6px 16px;
+      font-size: 13px; font-weight: 600; color: var(--teal);
+      letter-spacing: 0.05em; margin-bottom: 32px;
+      animation: fadeInUp 0.5s ease 0.15s both;
+    }
+    .hero-eyebrow .dot { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; }
+    .hero h1 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(36px, 5.5vw, 68px);
+      font-weight: 700; line-height: 1.05;
+      letter-spacing: -2.5px;
+      max-width: 900px; margin-bottom: 24px;
+      animation: fadeInUp 0.5s ease 0.2s both;
+    }
+    .hero h1 .teal { color: var(--teal); }
+    .hero-sub {
+      font-size: clamp(15px, 1.8vw, 18px);
+      color: var(--text-secondary); max-width: 580px;
+      line-height: 1.6; margin-bottom: 56px;
+      animation: fadeInUp 0.5s ease 0.3s both;
+    }
+    .hero-stats {
+      display: flex; align-items: center; gap: 40px;
+      animation: fadeInUp 0.5s ease 0.4s both;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat .n {
+      font-family: 'DM Sans', sans-serif; font-weight: 700;
+      font-size: 32px; color: var(--teal); line-height: 1;
+    }
+    .hero-stat .l { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .hero-divider { width: 1px; height: 40px; background: var(--border); }
+    .scroll-hint {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      color: var(--text-muted); font-size: 11px; letter-spacing: 0.08em;
+      text-transform: uppercase; animation: float 3s ease-in-out infinite;
+    }
+    .scroll-arrow {
+      width: 20px; height: 20px;
+      border-right: 1.5px solid var(--text-muted);
+      border-bottom: 1.5px solid var(--text-muted);
+      transform: rotate(45deg);
+    }
+
+    /* ── SHARED SECTION ── */
+    section { padding: 100px 40px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      display: inline-block; color: var(--teal);
+      font-family: 'DM Sans', sans-serif; font-weight: 600;
+      font-size: 13px; text-transform: uppercase;
+      letter-spacing: 2px; margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(28px, 3.5vw, 42px);
+      font-weight: 700; line-height: 1.15;
+      letter-spacing: -1px; margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 17px; color: var(--text-secondary);
+      max-width: 640px; line-height: 1.6;
+    }
+
+    /* ── CONTEXT ── */
+    .context { background: var(--bg-secondary); }
+    .context-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(14,176,164,0.15);
+      border-radius: 20px; padding: 56px 60px;
+      position: relative; overflow: hidden;
+    }
+    .context-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--gold) 100%);
+    }
+    .context-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 40px; }
+    .context-item h4 {
+      font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 16px;
+      margin-bottom: 8px; display: flex; align-items: center; gap: 10px;
+    }
+    .context-item h4 .badge {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 3px 8px; border-radius: 4px;
+    }
+    .badge-new { background: rgba(14,176,164,0.15); color: var(--teal); }
+    .badge-keep { background: rgba(255,255,255,0.06); color: var(--text-muted); }
+    .context-item p { font-size: 15px; color: var(--text-secondary); line-height: 1.6; }
+    @media (max-width: 700px) { .context-grid { grid-template-columns: 1fr; } .context-card { padding: 36px 28px; } }
+
+    /* ── OPCIONES ── */
+    .opciones-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 24px; margin-top: 48px;
+    }
+    .opcion-card {
+      background: var(--bg-card);
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border);
+      transition: border-color 0.3s, transform 0.2s;
+    }
+    .opcion-card:hover { transform: translateY(-2px); }
+    .opcion-card.standard:hover { border-color: rgba(14,176,164,0.3); }
+    .opcion-card.premium:hover { border-color: rgba(212,160,23,0.3); }
+    .opcion-top {
+      height: 4px;
+    }
+    .opcion-card.standard .opcion-top { background: var(--teal); }
+    .opcion-card.premium .opcion-top { background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%); }
+    .opcion-head { padding: 36px 40px 28px; border-bottom: 1px solid var(--border); }
+    .opcion-tag {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 4px; margin-bottom: 16px;
+    }
+    .opcion-card.standard .opcion-tag { background: rgba(14,176,164,0.12); color: var(--teal); }
+    .opcion-card.premium .opcion-tag { background: rgba(212,160,23,0.12); color: var(--gold); }
+    .opcion-name {
+      font-family: 'DM Sans', sans-serif; font-size: 22px; font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .opcion-tagline { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
+    .opcion-price {
+      font-family: 'DM Sans', sans-serif; font-size: 42px; font-weight: 300;
+      letter-spacing: -1.5px; line-height: 1;
+    }
+    .opcion-card.standard .opcion-price { color: var(--teal); }
+    .opcion-card.premium .opcion-price { color: var(--gold); }
+    .opcion-sessions { font-size: 14px; color: var(--text-muted); margin-top: 6px; }
+    .opcion-body { padding: 32px 40px; }
+    .opcion-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .opcion-list li {
+      font-size: 14px; color: var(--text-secondary);
+      padding-left: 20px; position: relative; line-height: 1.5;
+    }
+    .opcion-list li::before {
+      content: ''; position: absolute; left: 0; top: 7px;
+      width: 6px; height: 6px; border-radius: 50%;
+    }
+    .opcion-card.standard .opcion-list li::before { background: var(--teal); }
+    .opcion-card.premium .opcion-list li::before { background: var(--gold); }
+    .opcion-list li strong { color: var(--text-primary); }
+    @media (max-width: 700px) { .opciones-grid { grid-template-columns: 1fr; } }
+
+    /* ── TRACKS ── */
+    .track-section { padding: 100px 40px; }
+    .track-section.alt { background: var(--bg-secondary); }
+    .track-header {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; flex-wrap: wrap;
+      gap: 20px; margin-bottom: 48px;
+    }
+    .track-header-left {}
+    .track-firms {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+    }
+    .firm-chip {
+      font-size: 12px; font-weight: 600; padding: 5px 12px;
+      border-radius: 6px; background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border); color: var(--text-muted);
+    }
+    .track-consulting .firm-chip { border-color: rgba(14,176,164,0.15); color: var(--teal); }
+    .track-ib .firm-chip { border-color: rgba(212,160,23,0.15); color: var(--gold); }
+    .firms-disclaimer { font-size: 12px; color: var(--text-muted); margin-top: 12px; line-height: 1.5; font-style: italic; }
+
+    .sessions-block { margin-bottom: 40px; }
+    .sessions-block-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 8px 0; margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .track-consulting .sessions-block-label { color: var(--teal); }
+    .track-ib .sessions-block-label { color: var(--gold); }
+    .sessions-block-label.extra { color: var(--text-muted); }
+
+    .session-item {
+      background: var(--bg-card); border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 8px; overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .track-consulting .session-item:hover { border-color: rgba(14,176,164,0.2); }
+    .track-ib .session-item:hover { border-color: rgba(212,160,23,0.2); }
+    .session-toggle {
+      width: 100%; display: flex; align-items: center;
+      gap: 16px; padding: 18px 24px;
+      background: none; border: none; cursor: pointer;
+      text-align: left; color: inherit;
+    }
+    .session-num {
+      font-family: 'DM Sans', sans-serif; font-weight: 700;
+      font-size: 12px; width: 24px; flex-shrink: 0; color: var(--text-muted);
+    }
+    .session-title {
+      font-family: 'DM Sans', sans-serif; font-weight: 600;
+      font-size: 15px; color: var(--text-primary); flex: 1;
+    }
+    .session-dur {
+      font-size: 12px; color: var(--text-muted); white-space: nowrap;
+      background: rgba(255,255,255,0.04); padding: 3px 10px;
+      border-radius: 100px; flex-shrink: 0;
+    }
+    .session-chevron {
+      width: 16px; height: 16px; flex-shrink: 0;
+      border-right: 1.5px solid var(--text-muted);
+      border-bottom: 1.5px solid var(--text-muted);
+      transform: rotate(45deg); transition: transform 0.2s; margin-top: -4px;
+    }
+    .session-item.open .session-chevron { transform: rotate(-135deg); margin-top: 4px; }
+    .session-body {
+      display: none; padding: 0 24px 20px 64px;
+    }
+    .session-item.open .session-body { display: block; }
+    .session-topics { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .session-topic { position: relative; }
+    .session-topic-title {
+      font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;
+    }
+    .session-topic ul {
+      list-style: none; display: flex; flex-direction: column; gap: 3px;
+      padding-left: 12px;
+    }
+    .session-topic ul li {
+      font-size: 13px; color: var(--text-muted); padding-left: 12px; position: relative;
+    }
+    .session-topic ul li::before {
+      content: '–'; position: absolute; left: 0; color: var(--text-muted);
+    }
+
+    .new-pill {
+      display: inline-block; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 2px 7px; border-radius: 3px; margin-left: 8px;
+      vertical-align: middle; position: relative; top: -1px;
+    }
+    .track-consulting .new-pill { background: rgba(14,176,164,0.15); color: var(--teal); }
+    .track-ib .new-pill { background: rgba(212,160,23,0.15); color: var(--gold); }
+
+    /* ── CLAUSTRO ── */
+    .claustro-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px; margin-top: 48px;
+    }
+    .claustro-card {
+      background: var(--bg-card); border-radius: 16px;
+      border: 1px solid var(--border); padding: 28px 28px 24px;
+      transition: border-color 0.3s;
+    }
+    .claustro-card:hover { border-color: rgba(14,176,164,0.2); }
+    .claustro-role {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--teal); margin-bottom: 8px;
+    }
+    .claustro-name {
+      font-family: 'DM Sans', sans-serif; font-size: 16px;
+      font-weight: 700; margin-bottom: 10px;
+    }
+    .claustro-firms {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .claustro-firm {
+      font-size: 11px; color: var(--text-muted);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border); border-radius: 4px;
+      padding: 3px 8px;
+    }
+
+    /* ── RESULTADOS ── */
+    .resultados { background: var(--bg-secondary); }
+    .results-stats {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: var(--border);
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border); margin-top: 48px;
+    }
+    .result-stat {
+      background: var(--bg-card); padding: 28px 24px; text-align: center;
+    }
+    .result-stat .n {
+      font-family: 'DM Sans', sans-serif; font-size: 36px;
+      font-weight: 700; color: var(--teal); line-height: 1;
+    }
+    .result-stat .l {
+      font-size: 12px; color: var(--text-muted); margin-top: 6px;
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    @media (max-width: 640px) { .results-stats { grid-template-columns: 1fr 1fr; } }
+    .quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 32px; }
+    .quote-card {
+      background: var(--bg-card); border-radius: 16px;
+      border: 1px solid var(--border); padding: 28px 32px;
+    }
+    .quote-mark {
+      font-family: 'DM Sans', sans-serif; font-size: 48px; font-weight: 700;
+      color: var(--teal); line-height: 0.8; margin-bottom: 12px; opacity: 0.4;
+    }
+    .quote-text {
+      font-size: 14px; color: var(--text-secondary);
+      line-height: 1.7; font-style: italic; margin-bottom: 16px;
+    }
+    .quote-author { font-size: 12px; color: var(--text-muted); }
+    @media (max-width: 640px) { .quotes { grid-template-columns: 1fr; } }
+
+    /* ── PRICING ── */
+    .pricing-table-wrap { overflow-x: auto; margin-top: 48px; }
+    .pricing-table {
+      width: 100%; border-collapse: collapse; min-width: 560px;
+    }
+    .pricing-table thead th {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-muted);
+      padding: 14px 20px; text-align: left;
+      background: var(--bg-card); border-bottom: 1px solid var(--border);
+    }
+    .pricing-table tbody td {
+      padding: 20px 20px; border-bottom: 1px solid var(--border);
+      background: var(--bg-secondary); vertical-align: top;
+    }
+    .pricing-table tbody tr:last-child td { border-bottom: none; }
+    .price-amount {
+      font-family: 'DM Sans', sans-serif; font-size: 28px;
+      font-weight: 300; letter-spacing: -0.5px; line-height: 1;
+    }
+    .price-standard { color: var(--teal); }
+    .price-premium  { color: var(--gold); }
+    .includes-list { list-style: none; margin-top: 10px; }
+    .includes-list li {
+      font-size: 13px; color: var(--text-muted); padding: 2px 0 2px 14px;
+      position: relative;
+    }
+    .includes-list li::before { content: '–'; position: absolute; left: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 48px 40px; background: var(--bg-primary);
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 8px; }
+    .footer-brand img { height: 20px; width: auto; }
+    .footer-right { font-size: 13px; color: var(--text-muted); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">
+    <img src="ceu-logo.svg" class="nav-img-ceu" alt="CEU San Pablo">
+    <span class="nav-sep">×</span>
+    <img src="nova-logo.png" class="nav-img-nova" alt="Nova">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#programa">Programa</a></li>
+    <li><a href="#opciones">Opciones</a></li>
+    <li><a href="#consultoria">Consultoría</a></li>
+    <li><a href="#ib">Banca de Inversión</a></li>
+    <li><a href="#precios">Precios</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-logos">
+    <img src="ceu-logo.svg" class="hero-img-ceu" alt="CEU San Pablo">
+    <span class="hero-logos-sep">×</span>
+    <img src="nova-logo.png" class="hero-img-nova" alt="Nova">
+  </div>
+  <div class="hero-eyebrow">
+    <div class="dot"></div>
+    Propuesta renovada · Curso 2026/27
+  </div>
+  <h1>Talentum<br><span class="teal">Business</span> 2026/27</h1>
+  <p class="hero-sub">Programa de preparación para Consultoría Estratégica y Banca de Inversión — ahora con dos tracks especializados e independientes.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="n">90</div>
+      <div class="l">NPS 2025</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="n">0</div>
+      <div class="l">Detractores</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="n">100%</div>
+      <div class="l">Profesorado superó expectativas</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</div>
+
+<!-- CONTEXT -->
+<section class="context" id="programa">
+  <div class="container">
+    <div class="context-card fade-in">
+      <span class="section-label">La propuesta</span>
+      <h2 class="section-title">Un programa, dos caminos.<br>Cada uno con la profundidad que merece.</h2>
+      <p class="section-sub">Tras una edición de 2025 con NPS 90 y 0 detractores, el feedback de los alumnos es claro: quieren más profundidad en cada sector. En respuesta a vuestra petición, el programa evoluciona a dos tracks completamente independientes.</p>
+      <div class="context-grid">
+        <div class="context-item">
+          <h4><span class="badge badge-new">Nuevo</span> Dos tracks independientes</h4>
+          <p>Cada alumno elige su camino desde el inicio. Consultoría Estratégica y Banca de Inversión como programas autónomos, con contenido 100% especializado para cada industria.</p>
+        </div>
+        <div class="context-item">
+          <h4><span class="badge badge-new">Nuevo</span> Más práctica, menos teoría</h4>
+          <p>El feedback pedía reducir la repetición entre pre-work y sesiones. La teoría va a los vídeos preparatorios; las sesiones presenciales son 100% práctica con profesionales reales.</p>
+        </div>
+        <div class="context-item">
+          <h4><span class="badge badge-keep">Mantenemos</span> Profesionales top tier</h4>
+          <p>Lo más valorado de la edición 2025 (100% del profesorado superó expectativas) se mantiene y se amplía: más sesiones con consultores de MBB y banqueros de bulge brackets.</p>
+        </div>
+        <div class="context-item">
+          <h4><span class="badge badge-new">Nuevo</span> Online tests y networking</h4>
+          <p>Añadimos sesiones dedicadas a los online tests de cada firma (McKinsey Solve, BCG Potential Test, HireVue) y a la estrategia de networking, los dos mayores gaps que detectamos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPCIONES -->
+<section id="opciones">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">Opciones del programa</span>
+      <h2 class="section-title">Elige el nivel de especialización</h2>
+      <p class="section-sub">Ambas opciones incluyen los dos tracks. La diferencia está en la profundidad: más sesiones, más acceso a profesionales, más herramientas de selección.</p>
+    </div>
+    <div class="opciones-grid fade-in">
+      <div class="opcion-card standard">
+        <div class="opcion-top"></div>
+        <div class="opcion-head">
+          <div class="opcion-tag">Opción A</div>
+          <div class="opcion-name">Talentum Business Specialized</div>
+          <div class="opcion-tagline">2 tracks × 6 sesiones = 12 sesiones totales</div>
+          <div class="opcion-sessions">~32 horas de programa</div>
+        </div>
+        <div class="opcion-body">
+          <ul class="opcion-list">
+            <li>Dos tracks completamente independientes y especializados</li>
+            <li>Sesión de <strong>mock interviews con profesionales reales</strong> en cada track</li>
+            <li>Pre-work en vídeo previo a cada sesión</li>
+            <li>Plataforma Nova + materiales y guidebooks por track</li>
+            <li>Hasta <strong>25 alumnos</strong> pre-seleccionados por CEU</li>
+            <li>Fast track de nominación a Nova para todos los alumnos</li>
+          </ul>
+        </div>
+      </div>
+      <div class="opcion-card premium">
+        <div class="opcion-top"></div>
+        <div class="opcion-head">
+          <div class="opcion-tag">Opción B · Recomendada</div>
+          <div class="opcion-name">Talentum Business Premium</div>
+          <div class="opcion-tagline">2 tracks × 8 sesiones = 16 sesiones totales</div>
+          <div class="opcion-sessions">~42 horas de programa</div>
+        </div>
+        <div class="opcion-body">
+          <ul class="opcion-list">
+            <li>Todo lo incluido en la Opción A</li>
+            <li><strong>Sesión de online tests</strong> por track (McKinsey Solve, HireVue, BCG Test…)</li>
+            <li><strong>Sesión de networking</strong> y application strategy por track</li>
+            <li><strong>Casos sectoriales avanzados</strong> en el track de Consultoría</li>
+            <li><strong>Sesión entera de divisiones</strong> (M&A, ECM, DCM, LevFin) en el track de IB</li>
+            <li>Más horas con profesionales reales en cada track</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACK: CONSULTORÍA -->
+<section class="track-section alt track-consulting" id="consultoria">
+  <div class="container">
+    <div class="track-header fade-in">
+      <div class="track-header-left">
+        <span class="section-label">Track 1</span>
+        <h2 class="section-title">Consultoría Estratégica</h2>
+        <p class="section-sub">Preparación integral para acceder a las mejores firmas de consultoría: case interview, fit, online tests y networking.</p>
+        <div class="track-firms">
+          <span class="firm-chip">McKinsey</span>
+          <span class="firm-chip">BCG</span>
+          <span class="firm-chip">Bain</span>
+          <span class="firm-chip">Oliver Wyman</span>
+          <span class="firm-chip">Roland Berger</span>
+          <span class="firm-chip">Strategy&</span>
+          <span class="firm-chip">Kearney</span>
+        </div>
+        <p class="firms-disclaimer">* Ejemplos de firmas de referencia. Los profesionales del programa son consultores y ex-consultores de top tier; Nova no garantiza representación de firmas específicas.</p>
+      </div>
+    </div>
+
+    <div class="sessions-block fade-in">
+      <div class="sessions-block-label">Opción A — 6 sesiones base (incluidas en ambas opciones)</div>
+
+      <div class="session-item">
+        <button class="session-toggle" onclick="toggle(this)">
+          <span class="session-num">S1</span>
+          <span class="session-title">Industria + Marca Personal</span>
+          <span class="session-dur">2h</span>
+          <div class="session-chevron"></div>
+        </button>
+        <div class="session-body">
+          <ul class="session-topics">
+            <li class="session-topic">
+              <div class="session-topic-title">La industria de la Consultoría Estratégica</div>
+              <ul><li>Landscape: MBB, Big 4 Strategy, boutiques especializadas</li><li>Proceso de selección de inicio a fin: application → online test → primera ronda → superday</li><li>Career path: analyst/associate → manager → principal → partner</li><li>Diferencias clave entre firmas: cultura, sectores, salarios</li></ul>
+            </li>
+            <li class="session-topic">
+              <div class="session-topic-title">Marca Personal para Consulting</div>
+              <ul><li>CV orientado a MBB: achievement-oriented, impacto medible, formato correcto</li><li>LinkedIn para consulting: cómo te ven los recruiters</li><li>Cover Letter: cómo diferenciarte en 250 palabras</li></ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="session-item">
+        <button class="session-toggle" onclick="toggle(this)">
+          <span class="session-num">S2</span>
+          <span class="session-title">Fit Interview</span>
+          <span class="session-dur">2.5h</span>
+          <div class="session-chevron"></div>
+        </button>
+        <div class="session-body">
+          <ul class="session-topics">
+            <li class="session-topic">
+              <div class="session-topic-title">Metodología STAR en profundidad</div>
+              <ul><li>Cómo construir una leadership story convincente en 2 minutos</li><li>Banco de historias: impacto, fracaso, liderazgo, trabajo en equipo</li></ul>
+            </li>
+            <li class="session-topic">
+              <div class="session-topic-title">Preguntas clave de consulting</div>
+              <ul><li>"Walk me through your resume" — estructura y tempo</li><li>"Why consulting?", "Why this firm?", "Why this office?"</li><li>Preguntas trampa y cómo manejarlas</li></ul>
+            </li>
+            <li class="session-topic">
+              <div class="session-topic-title">Práctica con feedback</div>
+              <ul><li>Mock fit interview en parejas + corrección grupal con consultor</li></ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="session-item">
+        <button class="session-toggle" onclick="toggle(this)">
+          <span class="session-num">S3</span>
+          <span class="session-title">Case Interview I — Frameworks y MECE</span>
+          <span class="session-dur">3h</span>
+          <div class="session-chevron"></div>
+        </button>
+        <div class="session-body">
+          <ul class="session-topics">
+            <li class="session-topic">
+              <div class="session-topic-title">Qué busca realmente el entrevistador</div>
+              <ul><li>Structured thinking, not memorized frameworks</li><li>Los errores más comunes de los candidatos</li></ul>
+            </li>
+            <li class="session-topic">
+              <div class="session-topic-title">MECE thinking</div>
+              <ul><li>Cómo descomponer un problema de forma exhaustiva sin solapamientos</li><li>Ejercicios de estructuración rápida</li></ul>
+            </li>
+            <li class="session-topic">
+              <div class="session-topic-title">Frameworks clásicos</div>
+              <ul><li>Profitability: revenue vs. cost breakdown</li><li>Market entry: attractiveness + competitive advantage</li><li>M&A cases: synergies, fit estratégico</li><li>Operations: supply chain, bottlenecks</li><li>Cuándo NO usar un framework genérico</li></ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="session-item">
+        <button class="session-toggle" onclick="toggle(this)">
+          <span class="session-num">S4</span>
+          <span class="session-title">Case Interview II — Cuantitativo</span>
+          <span class="session-dur">3h</span>
+          <div class="session-chevron"></div>
+        </button>
+        <div class="session-body">
+          <ul class="session-topics">
+            <li class="session-topic">
+              <div class="session-topic-title">Market Sizing</div>
+              <ul><li>Metodología top-down y bottom-up</li><li>3–4 market sizings cronometrados con feedback</li></ul>
+            </li>
+            <li class="session-topic">
+              <div class="session-topic-title">Mental Math</div>
+              <ul><li>Trucos de cálculo rápido: porcentajes, multiplicaciones, divisiones</li><li>Ejercicios de velocidad y precisión</li></ul>
+            </li>
+            <li class="session-topic">
+              <div class="session-topic-title">Chart & Graph Interpretation</div>
+              <ul><li>Cómo leer un gráfico en 30 segundos y sacar la insight clave</li><li>Mini-casos end-to-end con feedback cruzado</li></ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="session-item">
+        <button class="session-toggle" onclick="toggle(this)">
+          <span class="session-num">S5</span>
+          <span class="session-title">Networking + Application Strategy</span>
+          <span class="session-dur">2.5h</span>
+          <div class="session-chevron"></div>
+        </button>
+        <div class="session-body">
+          <ul class="session-topics">
+            <li class="session-topic">
+              <div class="session-topic-title">Networking efectivo con consultores</div>
+              <ul><li>Cómo llegar a un consultor en LinkedIn sin parecer desesperado</li><li>Estructura de un coffee chat: qué preguntar, qué no</li><li>Cómo pedir una referral correctamente</li></ul>
+            </li>
+            <li class="session-topic">
+              <div class="session-topic-title">Estrategia de aplicación</div>
+              <ul><li>Cómo elegir firma y oficina según tu perfil</li><li>Timeline: cuándo aplicar, cuándo empezar a prepararse</li><li>Gestión de múltiples procesos en paralelo</li></ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="session-item">
+        <button class="session-toggle" onclick="toggle(this)">
+          <span class="session-num">S6</span>
+          <span class="session-title">Mock Interviews — Superday Simulation*</span>
+          <span class="session-dur">3h</span>
+          <div class="session-chevron"></div>
+        </button>
+        <div class="session-body">
+          <ul class="session-topics">
+            <li class="session-topic">
+              <div class="session-topic-title">Simulación completa con consultores reales</div>
+              <ul><li>Ronda 1: Fit interview completo + feedback detallado</li><li>Ronda 2: Case interview completo + feedback detallado</li><li>Sesión de clausura: Q&A con los consultores, consejos finales</li></ul>
+            </li>
+          </ul>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:12px;">*Con consultores de McKinsey, BCG, Bain y otras firmas top tier</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sessions-block fade-in">
+      <div class="sessions-block-label extra">Opción B — 2 sesiones adicionales</div>
+
+      <div class="session-item">
+        <button class="session-toggle" onclick="toggle(this)">
+          <span class="session-num">+</span>
+          <span class="session-title">Online Tests & Screening <span class="new-pill">Nuevo</span></span>
+          <span class="session-dur">2h</span>
+          <div class="session-chevron"></div>
+        </button>
+        <div class="session-body">
+          <ul class="session-topics">
+            <li class="session-topic">
+              <div class="session-topic-title">Tests por firma</div>
+              <ul><li>McKinsey Solve (Imbellus): formato, habilidades evaluadas, práctica</li><li>BCG Potential Test: estructura, timing, errores frecuentes</li><li>Bain Online Assessment: cómo prepararlo</li></ul>
+            </li>
+            <li class="session-topic">
+              <div class="session-topic-title">Estrategia general</div>
+              <ul><li>Cuánto tiempo dedicar y cuándo empezar</li><li>Herramientas y recursos de práctica recomendados</li></ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="session-item">
+        <button class="session-toggle" onclick="toggle(this)">
+          <span class="session-num">+</span>
+          <span class="session-title">Case Interview III — Casos Avanzados <span class="new-pill">Nuevo</span></span>
+          <span class="session-dur">3h</span>
+          <div class="session-chevron"></div>
+        </button>
+        <div class="session-body">
+          <ul class="session-topics">
+            <li class="session-topic">
+              <div class="session-topic-title">Casos sectoriales</div>
+              <ul><li>Tech: estrategia de producto, pricing, expansión</li><li>Healthcare: regulación, go-to-market, M&A farmacéutico</li><li>Private Equity: deal thesis, value creation plan</li></ul>
+            </li>
+            <li class="session-topic">
+              <div class="session-topic-title">Técnicas avanzadas</div>
+              <ul><li>Casos con doble entrevistador: cómo manejar dos evaluadores</li><li>Debrief grupal: feedback colectivo sobre errores del grupo</li></ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACK: IB -->
+<section class="track-section track-ib" id="ib">
+  <div class="container">
+    <div class="track-header fade-in">
+      <div class="track-header-left">
+        <span class="section-label" style="color:var(--gold)">Track 2</span>
+        <h2 class="section-title">Banca de Inversión</h2>
+        <p class="section-sub">Dominio técnico y preparación completa para entrar como Analyst en los mejores bancos de inversión del mundo.</p>
+        <div class="track-firms">
+          <span class="firm-chip">J.P. Morgan</span>
+          <span class="firm-chip">Morgan Stanley</span>
+          <span class="firm-chip">Goldman Sachs</span>
+          <span class="firm-chip">Citi</span>
+          <span class="firm-chip">Deutsche Bank</span>
+          <span class="firm-chip">Rothschild</span>
+          <span class="firm-chip">Lazard</span>
+        </div>
+        <p class="firms-disclaimer">* Ejemplos de bancos de referencia. Los profesionales del programa son banqueros y ex-banqueros de bulge brackets y boutiques; Nova no garantiza representación de entidades específicas.</p>
+      </div>
+    </div>
+
+    <div class="sessions-block fade-in">
+      <div class="sessions-block-label" style="color:var(--gold)">Opción A — 6 sesiones base (incluidas en ambas opciones)</div>
+
+      <div class="session-item">
+        <button class="session-toggle" onclick="toggle(this)">
+          <span class="session-num">S1</span>
+          <span class="session-title">Industria + Marca Personal</span>
+          <span class="session-dur">2h</span>
+          <div class="session-chevron"></div>
+        </button>
+        <div class="session-body">
+          <ul class="session-topics">
+            <li class="session-topic">
+              <div class="session-topic-title">La industria de la Banca de Inversión</div>
+              <ul><li>Estructura del banco: front, middle, back office</li><li>Las divisiones: M&A, ECM, DCM, LevFin, Restructuring, S&T, Research</li><li>Bulge brackets vs boutiques vs regional banks</li><li>Career path: analyst (2–3 años) → associate → VP → director → MD</li><li>Procesos: Spring Week, Summer Internship, Full-time</li></ul>
+            </li>
+            <li class="session-topic">
+              <div class="session-topic-title">Marca Personal para IB</div>
+              <ul><li>CV para finance: achievement-oriented, deal experience, formato correcto</li><li>Cover Letter para IB: por qué este banco, por qué este grupo</li></ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="session-item">
+        <button class="session-toggle" onclick="toggle(this)">
+          <span class="session-num">S2</span>
+          <span class="session-title">Técnicas I — Fundamentos Financieros</span>
+          <span class="session-dur">3h</span>
+          <div class="session-chevron"></div>
+        </button>
+        <div class="session-body">
+          <ul class="session-topics">
+            <li class="session-topic">
+              <div class="session-topic-title">Accounting</div>
+              <ul><li>Income Statement, Balance Sheet, Cash Flow Statement</li><li>Cómo se conectan los tres estados — la pregunta más frecuente en entrevistas</li></ul>
+            </li>
+            <li class="session-topic">
+              <div class="session-topic-title">Conceptos clave</div>
+              <ul><li>TVM, NPV, IRR: conceptos y cálculo</li><li>Enterprise Value vs Equity Value: qué incluye cada uno y por qué importa</li><li>WACC: componentes, cost of equity (CAPM), cost of debt</li></ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="session-item">
+        <button class="session-toggle" onclick="toggle(this)">
+          <span class="session-num">S3</span>
+          <span class="session-title">Técnicas II — Valoración</span>
+          <span class="session-dur">3h</span>
+          <div class="session-chevron"></div>
+        </button>
+        <div class="session-body">
+          <ul class="session-topics">
+            <li class="session-topic">
+              <div class="session-topic-title">DCF paso a paso</div>
+              <ul><li>Free Cash Flow to Firm: cómo construirlo</li><li>Terminal value: perpetuity growth vs exit multiple</li><li>Sensibilización del WACC y terminal value</li></ul>
+            </li>
+            <li class="session-topic">
+              <div class="session-topic-title">Comparable Companies y Precedent Transactions</div>
+              <ul><li>Cómo seleccionar el peer group, múltiplos clave (EV/EBITDA, P/E)</li><li>Diferencia con precedents: control premium</li><li>Football field: cómo presentar el rango de valoración</li></ul>
+            </li>
+            <li class="session-topic">
+              <div class="session-topic-title">Top preguntas técnicas de entrevista de IB</div>
+              <ul><li>Repaso de las 20 preguntas técnicas más frecuentes con respuestas modelo</li></ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="session-item">
+        <button class="session-toggle" onclick="toggle(this)">
+          <span class="session-num">S4</span>
+          <span class="session-title">Técnicas III — M&A y LBO</span>
+          <span class="session-dur">3h</span>
+          <div class="session-chevron"></div>
+        </button>
+        <div class="session-body">
+          <ul class="session-topics">
+            <li class="session-topic">
+              <div class="session-topic-title">M&A</div>
+              <ul><li>Proceso buy-side y sell-side: etapas y documentación clave</li><li>Accretion/dilution analysis: cuándo una adquisición es accretive</li><li>Fuentes de sinergias: revenue vs cost</li></ul>
+            </li>
+            <li class="session-topic">
+              <div class="session-topic-title">LBO Basics</div>
+              <ul><li>Estructura: equity, deuda senior, deuda subordinada</li><li>Métricas clave: MOIC, IRR, cash-on-cash return</li><li>Qué hace que una empresa sea un buen candidato LBO</li></ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="session-item">
+        <button class="session-toggle" onclick="toggle(this)">
+          <span class="session-num">S5</span>
+          <span class="session-title">Fit Interview + Networking</span>
+          <span class="session-dur">2.5h</span>
+          <div class="session-chevron"></div>
+        </button>
+        <div class="session-body">
+          <ul class="session-topics">
+            <li class="session-topic">
+              <div class="session-topic-title">Fit Interview para IB</div>
+              <ul><li>"Walk me through your resume" masterclass</li><li>"Why IB?", "Why this bank?", "Why this group?" — cómo diferenciarse</li><li>Market awareness: cómo hablar de deals y mercados actuales</li></ul>
+            </li>
+            <li class="session-topic">
+              <div class="session-topic-title">Networking para IB</div>
+              <ul><li>Informational interviews: cómo conseguirlas y aprovecharlas</li><li>Spring Week: cómo aplicar y qué esperan ver</li><li>Referrals: cómo pedirlas de forma apropiada</li></ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="session-item">
+        <button class="session-toggle" onclick="toggle(this)">
+          <span class="session-num">S6</span>
+          <span class="session-title">Mock Interviews — Superday Simulation*</span>
+          <span class="session-dur">3h</span>
+          <div class="session-chevron"></div>
+        </button>
+        <div class="session-body">
+          <ul class="session-topics">
+            <li class="session-topic">
+              <div class="session-topic-title">Simulación completa con banqueros reales</div>
+              <ul><li>Ronda 1: Fit interview completo + feedback detallado</li><li>Ronda 2: Technical interview (accounting, valoración, M&A) + feedback</li><li>Sesión de clausura: Q&A con los banqueros, consejos finales</li></ul>
+            </li>
+          </ul>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:12px;">*Con banqueros de J.P. Morgan, Morgan Stanley, Goldman Sachs, Citi y otras firmas</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sessions-block fade-in">
+      <div class="sessions-block-label extra">Opción B — 2 sesiones adicionales</div>
+
+      <div class="session-item">
+        <button class="session-toggle" onclick="toggle(this)">
+          <span class="session-num">+</span>
+          <span class="session-title">Las Divisiones en Profundidad <span class="new-pill">Nuevo</span></span>
+          <span class="session-dur">3h</span>
+          <div class="session-chevron"></div>
+        </button>
+        <div class="session-body">
+          <ul class="session-topics">
+            <li class="session-topic">
+              <div class="session-topic-title">M&A Advisory</div>
+              <ul><li>Deal process completo: pitch → mandate → due diligence → signing → closing</li><li>Qué hace un analyst en M&A día a día</li></ul>
+            </li>
+            <li class="session-topic">
+              <div class="session-topic-title">ECM, DCM, LevFin y Restructuring</div>
+              <ul><li>ECM: IPOs, follow-ons, block trades, convertibles</li><li>DCM: investment grade bonds vs high yield, loan markets</li><li>LevFin: financiación de LBOs, covenants, relación con sponsors</li><li>Restructuring: out-of-court vs in-court, por qué es contra-cíclico</li></ul>
+            </li>
+            <li class="session-topic">
+              <div class="session-topic-title">Testimonios de banqueros por división</div>
+              <ul><li>Un profesional de cada área explica su día a día y el proceso de selección</li></ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="session-item">
+        <button class="session-toggle" onclick="toggle(this)">
+          <span class="session-num">+</span>
+          <span class="session-title">Online Tests + HireVue <span class="new-pill">Nuevo</span></span>
+          <span class="session-dur">2h</span>
+          <div class="session-chevron"></div>
+        </button>
+        <div class="session-body">
+          <ul class="session-topics">
+            <li class="session-topic">
+              <div class="session-topic-title">Tests de selección</div>
+              <ul><li>Numerical reasoning: formato, timing, práctica con ejercicios reales</li><li>Verbal reasoning y Situational Judgment Tests</li><li>HireVue: cómo preparar respuestas en formato vídeo</li></ul>
+            </li>
+            <li class="session-topic">
+              <div class="session-topic-title">Flash Technical Questions</div>
+              <ul><li>Ronda cronometrada: 60 segundos por respuesta</li><li>Ejemplos: "Walk me through a DCF", "What is EBITDA?", "Why is $1 of D&A tax beneficial?"</li></ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLAUSTRO -->
+<section class="alt" style="padding:100px 40px;">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">Claustro del programa</span>
+      <h2 class="section-title">Profesionales que han estado donde tú quieres llegar</h2>
+      <p class="section-sub">El diferencial del programa no es el contenido — es el acceso a personas que han pasado estos procesos y trabajan hoy en estas firmas.</p>
+    </div>
+    <div class="claustro-grid fade-in">
+      <div class="claustro-card">
+        <div class="claustro-role">Dirección del programa</div>
+        <div class="claustro-name">Ramón Rodrigáñez Riesco</div>
+        <div class="claustro-firms">
+          <span class="claustro-firm">CEO de Nova</span>
+          <span class="claustro-firm">Marca Personal</span>
+          <span class="claustro-firm">Entrevistas</span>
+        </div>
+      </div>
+      <div class="claustro-card">
+        <div class="claustro-role">Track Consultoría Estratégica</div>
+        <div class="claustro-name">Novas top en Consulting</div>
+        <div class="claustro-firms">
+          <span class="claustro-firm">McKinsey</span>
+          <span class="claustro-firm">BCG</span>
+          <span class="claustro-firm">Bain</span>
+          <span class="claustro-firm">Oliver Wyman</span>
+          <span class="claustro-firm">Roland Berger</span>
+          <span class="claustro-firm">Strategy&</span>
+          <span class="claustro-firm">Kearney</span>
+        </div>
+      </div>
+      <div class="claustro-card">
+        <div class="claustro-role">Track Banca de Inversión</div>
+        <div class="claustro-name">Novas top en IB</div>
+        <div class="claustro-firms">
+          <span class="claustro-firm">J.P. Morgan</span>
+          <span class="claustro-firm">Morgan Stanley</span>
+          <span class="claustro-firm">Goldman Sachs</span>
+          <span class="claustro-firm">Citi</span>
+          <span class="claustro-firm">Deutsche Bank</span>
+          <span class="claustro-firm">Rothschild</span>
+        </div>
+      </div>
+      <div class="claustro-card">
+        <div class="claustro-role">Coordinación y plataforma</div>
+        <div class="claustro-name">Equipo Nova</div>
+        <div class="claustro-firms">
+          <span class="claustro-firm">Gestión profesorado</span>
+          <span class="claustro-firm">Plataforma educativa</span>
+          <span class="claustro-firm">Seguimiento alumnos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTADOS -->
+<section class="resultados" id="resultados">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">Edición 2025</span>
+      <h2 class="section-title">Los números hablan por sí solos</h2>
+      <p class="section-sub">Resultados del programa Talentum Business 2025, sobre 27 alumnos participantes y 22 respuestas de feedback.</p>
+    </div>
+    <div class="results-stats fade-in">
+      <div class="result-stat">
+        <div class="n">90</div>
+        <div class="l">NPS Final</div>
+      </div>
+      <div class="result-stat">
+        <div class="n">100%</div>
+        <div class="l">Profesorado superó expectativas</div>
+      </div>
+      <div class="result-stat">
+        <div class="n">81%</div>
+        <div class="l">Casos prácticos: excelente</div>
+      </div>
+      <div class="result-stat">
+        <div class="n">8.64</div>
+        <div class="l">Utilidad recursos /10</div>
+      </div>
+    </div>
+    <div class="quotes fade-in">
+      <div class="quote-card">
+        <div class="quote-mark">"</div>
+        <p class="quote-text">La calidad de los profesionales me ha superado mis expectativas y el programa me ha ayudado mucho a decidirme por qué industria apostar y a ganar motivación de cara a afrontar los procesos de selección.</p>
+        <div class="quote-author">Alumno CEU San Pablo, edición 2025</div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-mark">"</div>
+        <p class="quote-text">Estoy muy agradecida al equipo de Nova por haberme dado esta oportunidad de ponerme a prueba y de conocer a profesionales tan top como los que vinieron a las sesiones iniciales y a las de entrevistas.</p>
+        <div class="quote-author">Alumna CEU San Pablo, edición 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section id="precios">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">Propuesta económica</span>
+      <h2 class="section-title">Inversión por opción</h2>
+      <p class="section-sub">Ambas opciones incluyen los dos tracks, la plataforma educativa, el profesorado y 1 año de membresía Nova para los alumnos.</p>
+    </div>
+    <div class="pricing-table-wrap fade-in">
+      <table class="pricing-table">
+        <thead>
+          <tr>
+            <th>Opción</th>
+            <th>Precio</th>
+            <th>Sesiones</th>
+            <th>Horas</th>
+            <th>Incluye</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong style="font-family:'DM Sans',sans-serif;font-size:16px;">Specialized</strong><br>
+              <span style="font-size:13px;color:var(--text-muted)">2 tracks × 6 sesiones</span>
+            </td>
+            <td><div class="price-amount price-standard">26.000 €</div></td>
+            <td style="color:var(--text-primary);font-weight:600;">12</td>
+            <td style="color:var(--text-muted);">~32h</td>
+            <td>
+              <ul class="includes-list">
+                <li>Hasta 25 alumnos pre-seleccionados por CEU por track</li>
+                <li>Gestión del profesorado y pago a ponentes</li>
+                <li>Materiales, presentaciones y guidebooks por track</li>
+                <li>Pre-work en vídeo + plataforma educativa Nova</li>
+                <li>NPS, análisis y sesión de clausura</li>
+                <li>Fast track de nominación a Nova para todos los alumnos</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong style="font-family:'DM Sans',sans-serif;font-size:16px;">Premium</strong><br>
+              <span style="font-size:13px;color:var(--text-muted)">2 tracks × 8 sesiones</span>
+            </td>
+            <td><div class="price-amount price-premium">34.000 €</div></td>
+            <td style="color:var(--text-primary);font-weight:600;">16</td>
+            <td style="color:var(--text-muted);">~42h</td>
+            <td>
+              <ul class="includes-list">
+                <li>Todo lo incluido en Specialized</li>
+                <li>Sesión de online tests por track</li>
+                <li>Sesión de networking y application strategy por track</li>
+                <li>Casos sectoriales avanzados (Consultoría)</li>
+                <li>Sesión entera de divisiones bancarias (IB)</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <img src="nova-logo.png" alt="Nova">
+  </div>
+  <div class="footer-right">Propuesta Talentum Business 2026/27 · CEU San Pablo</div>
+</footer>
+
+<script>
+  function toggle(btn) {
+    const item = btn.closest('.session-item');
+    item.classList.toggle('open');
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
