@@ -176,60 +176,6 @@
     .context-item p { font-size: 15px; color: var(--text-secondary); line-height: 1.6; }
     @media (max-width: 700px) { .context-grid { grid-template-columns: 1fr; } .context-card { padding: 36px 28px; } }
 
-    /* ── OPCIONES ── */
-    .opciones-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 24px; margin-top: 48px;
-    }
-    .opcion-card {
-      background: var(--bg-card);
-      border-radius: 20px; overflow: hidden;
-      border: 1px solid var(--border);
-      transition: border-color 0.3s, transform 0.2s;
-    }
-    .opcion-card:hover { transform: translateY(-2px); }
-    .opcion-card.standard:hover { border-color: rgba(14,176,164,0.3); }
-    .opcion-card.premium:hover { border-color: rgba(212,160,23,0.3); }
-    .opcion-top {
-      height: 4px;
-    }
-    .opcion-card.standard .opcion-top { background: var(--teal); }
-    .opcion-card.premium .opcion-top { background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%); }
-    .opcion-head { padding: 36px 40px 28px; border-bottom: 1px solid var(--border); }
-    .opcion-tag {
-      display: inline-block; font-size: 11px; font-weight: 700;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 4px 10px; border-radius: 4px; margin-bottom: 16px;
-    }
-    .opcion-card.standard .opcion-tag { background: rgba(14,176,164,0.12); color: var(--teal); }
-    .opcion-card.premium .opcion-tag { background: rgba(212,160,23,0.12); color: var(--gold); }
-    .opcion-name {
-      font-family: 'DM Sans', sans-serif; font-size: 22px; font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .opcion-tagline { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
-    .opcion-price {
-      font-family: 'DM Sans', sans-serif; font-size: 42px; font-weight: 300;
-      letter-spacing: -1.5px; line-height: 1;
-    }
-    .opcion-card.standard .opcion-price { color: var(--teal); }
-    .opcion-card.premium .opcion-price { color: var(--gold); }
-    .opcion-sessions { font-size: 14px; color: var(--text-muted); margin-top: 6px; }
-    .opcion-body { padding: 32px 40px; }
-    .opcion-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    .opcion-list li {
-      font-size: 14px; color: var(--text-secondary);
-      padding-left: 20px; position: relative; line-height: 1.5;
-    }
-    .opcion-list li::before {
-      content: ''; position: absolute; left: 0; top: 7px;
-      width: 6px; height: 6px; border-radius: 50%;
-    }
-    .opcion-card.standard .opcion-list li::before { background: var(--teal); }
-    .opcion-card.premium .opcion-list li::before { background: var(--gold); }
-    .opcion-list li strong { color: var(--text-primary); }
-    @media (max-width: 700px) { .opciones-grid { grid-template-columns: 1fr; } }
-
     /* ── TRACKS ── */
     .track-section { padding: 100px 40px; }
     .track-section.alt { background: var(--bg-secondary); }
@@ -315,15 +261,6 @@
       content: '–'; position: absolute; left: 0; color: var(--text-muted);
     }
 
-    .new-pill {
-      display: inline-block; font-size: 10px; font-weight: 700;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      padding: 2px 7px; border-radius: 3px; margin-left: 8px;
-      vertical-align: middle; position: relative; top: -1px;
-    }
-    .track-consulting .new-pill { background: rgba(14,176,164,0.15); color: var(--teal); }
-    .track-ib .new-pill { background: rgba(212,160,23,0.15); color: var(--gold); }
-
     /* ── CLAUSTRO ── */
     .claustro-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -390,33 +327,51 @@
     @media (max-width: 640px) { .quotes { grid-template-columns: 1fr; } }
 
     /* ── PRICING ── */
-    .pricing-table-wrap { overflow-x: auto; margin-top: 48px; }
-    .pricing-table {
-      width: 100%; border-collapse: collapse; min-width: 560px;
-    }
-    .pricing-table thead th {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--text-muted);
-      padding: 14px 20px; text-align: left;
-      background: var(--bg-card); border-bottom: 1px solid var(--border);
-    }
-    .pricing-table tbody td {
-      padding: 20px 20px; border-bottom: 1px solid var(--border);
-      background: var(--bg-secondary); vertical-align: top;
-    }
-    .pricing-table tbody tr:last-child td { border-bottom: none; }
-    .price-amount {
-      font-family: 'DM Sans', sans-serif; font-size: 28px;
-      font-weight: 300; letter-spacing: -0.5px; line-height: 1;
-    }
-    .price-standard { color: var(--teal); }
-    .price-premium  { color: var(--gold); }
-    .includes-list { list-style: none; margin-top: 10px; }
-    .includes-list li {
-      font-size: 13px; color: var(--text-muted); padding: 2px 0 2px 14px;
+    .pricing-wrap { margin-top: 48px; }
+    .pricing-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(14,176,164,0.2);
+      border-radius: 20px; overflow: hidden;
       position: relative;
     }
-    .includes-list li::before { content: '–'; position: absolute; left: 0; }
+    .pricing-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--gold) 100%);
+    }
+    .pricing-card-head {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      flex-wrap: wrap; gap: 24px;
+      padding: 44px 48px 36px; border-bottom: 1px solid var(--border);
+    }
+    .pricing-card-name {
+      font-family: 'DM Sans', sans-serif; font-size: 26px; font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .pricing-card-meta { font-size: 14px; color: var(--text-muted); }
+    .pricing-card-price {
+      font-family: 'DM Sans', sans-serif; font-size: 48px; font-weight: 300;
+      letter-spacing: -1.5px; line-height: 1; color: var(--teal);
+    }
+    .pricing-card-price-note { font-size: 13px; color: var(--text-muted); margin-top: 8px; text-align: right; }
+    .pricing-card-body { padding: 36px 48px 44px; }
+    .pricing-card-body-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 18px;
+    }
+    .includes-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+    .includes-list li {
+      font-size: 14px; color: var(--text-secondary); padding-left: 20px;
+      position: relative; line-height: 1.5;
+    }
+    .includes-list li::before {
+      content: ''; position: absolute; left: 0; top: 8px;
+      width: 6px; height: 6px; border-radius: 50%; background: var(--teal);
+    }
+    @media (max-width: 640px) {
+      .pricing-card-head { padding: 32px 28px 28px; }
+      .pricing-card-body { padding: 28px 28px 32px; }
+      .includes-list { grid-template-columns: 1fr; }
+    }
 
     /* ── FOOTER ── */
     footer {
@@ -453,7 +408,6 @@
   </a>
   <ul class="nav-links">
     <li><a href="#programa">Programa</a></li>
-    <li><a href="#opciones">Opciones</a></li>
     <li><a href="#consultoria">Consultoría</a></li>
     <li><a href="#ib">Banca de Inversión</a></li>
     <li><a href="#precios">Precios</a></li>
@@ -508,67 +462,16 @@
           <p>Cada alumno elige su camino desde el inicio. Consultoría Estratégica y Banca de Inversión como programas autónomos, con contenido 100% especializado para cada industria.</p>
         </div>
         <div class="context-item">
-          <h4><span class="badge badge-new">Nuevo</span> Más práctica, menos teoría</h4>
-          <p>El feedback pedía reducir la repetición entre pre-work y sesiones. La teoría va a los vídeos preparatorios; las sesiones presenciales son 100% práctica con profesionales reales.</p>
+          <h4><span class="badge badge-new">Nuevo</span> Más profundidad técnica y foco en la entrevista</h4>
+          <p>Cada sesión presencial sube el nivel técnico y se centra en lo que de verdad decide un proceso: conocimiento técnico, casos, tests y entrevistas reales con profesionales del sector.</p>
         </div>
         <div class="context-item">
           <h4><span class="badge badge-keep">Mantenemos</span> Profesionales top tier</h4>
           <p>Lo más valorado de la edición 2025 (100% del profesorado superó expectativas) se mantiene y se amplía: más sesiones con consultores de MBB y banqueros de bulge brackets.</p>
         </div>
         <div class="context-item">
-          <h4><span class="badge badge-new">Nuevo</span> Online tests y networking</h4>
-          <p>Añadimos sesiones dedicadas a los online tests de cada firma (McKinsey Solve, BCG Potential Test, HireVue) y a la estrategia de networking, los dos mayores gaps que detectamos.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- OPCIONES -->
-<section id="opciones">
-  <div class="container">
-    <div class="fade-in">
-      <span class="section-label">Opciones del programa</span>
-      <h2 class="section-title">Elige el nivel de especialización</h2>
-      <p class="section-sub">Ambas opciones incluyen los dos tracks. La diferencia está en la profundidad: más sesiones, más acceso a profesionales, más herramientas de selección.</p>
-    </div>
-    <div class="opciones-grid fade-in">
-      <div class="opcion-card standard">
-        <div class="opcion-top"></div>
-        <div class="opcion-head">
-          <div class="opcion-tag">Opción A</div>
-          <div class="opcion-name">Talentum Business Specialized</div>
-          <div class="opcion-tagline">2 tracks × 6 sesiones = 12 sesiones totales</div>
-          <div class="opcion-sessions">~32 horas de programa</div>
-        </div>
-        <div class="opcion-body">
-          <ul class="opcion-list">
-            <li>Dos tracks completamente independientes y especializados</li>
-            <li>Sesión de <strong>mock interviews con profesionales reales</strong> en cada track</li>
-            <li>Pre-work en vídeo previo a cada sesión</li>
-            <li>Plataforma Nova + materiales y guidebooks por track</li>
-            <li>Hasta <strong>25 alumnos</strong> pre-seleccionados por CEU</li>
-            <li>Fast track de nominación a Nova para todos los alumnos</li>
-          </ul>
-        </div>
-      </div>
-      <div class="opcion-card premium">
-        <div class="opcion-top"></div>
-        <div class="opcion-head">
-          <div class="opcion-tag">Opción B · Recomendada</div>
-          <div class="opcion-name">Talentum Business Premium</div>
-          <div class="opcion-tagline">2 tracks × 8 sesiones = 16 sesiones totales</div>
-          <div class="opcion-sessions">~42 horas de programa</div>
-        </div>
-        <div class="opcion-body">
-          <ul class="opcion-list">
-            <li>Todo lo incluido en la Opción A</li>
-            <li><strong>Sesión de online tests</strong> por track (McKinsey Solve, HireVue, BCG Test…)</li>
-            <li><strong>Sesión de networking</strong> y application strategy por track</li>
-            <li><strong>Casos sectoriales avanzados</strong> en el track de Consultoría</li>
-            <li><strong>Sesión entera de divisiones</strong> (M&A, ECM, DCM, LevFin) en el track de IB</li>
-            <li>Más horas con profesionales reales en cada track</li>
-          </ul>
+          <h4><span class="badge badge-new">Nuevo</span> Online tests y screening</h4>
+          <p>Añadimos una sesión dedicada a los online tests y procesos de screening de cada firma (McKinsey Solve, BCG Potential Test, HireVue), uno de los mayores gaps que detectamos en los procesos de selección actuales.</p>
         </div>
       </div>
     </div>
@@ -582,7 +485,7 @@
       <div class="track-header-left">
         <span class="section-label">Track 1</span>
         <h2 class="section-title">Consultoría Estratégica</h2>
-        <p class="section-sub">Preparación integral para acceder a las mejores firmas de consultoría: case interview, fit, online tests y networking.</p>
+        <p class="section-sub">Preparación integral para acceder a las mejores firmas de consultoría: application timelines, online tests, case interview y simulación real de entrevistas.</p>
         <div class="track-firms">
           <span class="firm-chip">McKinsey</span>
           <span class="firm-chip">BCG</span>
@@ -597,12 +500,12 @@
     </div>
 
     <div class="sessions-block fade-in">
-      <div class="sessions-block-label">Opción A — 6 sesiones base (incluidas en ambas opciones)</div>
+      <div class="sessions-block-label">El programa · 6 sesiones</div>
 
       <div class="session-item">
         <button class="session-toggle" onclick="toggle(this)">
           <span class="session-num">S1</span>
-          <span class="session-title">Industria + Marca Personal</span>
+          <span class="session-title">Industria + Marca Personal + Application Timelines</span>
           <span class="session-dur">2h</span>
           <div class="session-chevron"></div>
         </button>
@@ -613,8 +516,12 @@
               <ul><li>Landscape: MBB, Big 4 Strategy, boutiques especializadas</li><li>Proceso de selección de inicio a fin: application → online test → primera ronda → superday</li><li>Career path: analyst/associate → manager → principal → partner</li><li>Diferencias clave entre firmas: cultura, sectores, salarios</li></ul>
             </li>
             <li class="session-topic">
-              <div class="session-topic-title">Marca Personal para Consulting</div>
-              <ul><li>CV orientado a MBB: achievement-oriented, impacto medible, formato correcto</li><li>LinkedIn para consulting: cómo te ven los recruiters</li><li>Cover Letter: cómo diferenciarte en 250 palabras</li></ul>
+              <div class="session-topic-title">Marca Personal + Storytelling</div>
+              <ul><li>CV orientado a MBB: achievement-oriented, impacto medible, formato correcto</li><li>LinkedIn para consulting: cómo te ven los recruiters</li><li>Cover Letter: cómo diferenciarte en 250 palabras</li><li>Tu narrativa profesional: why consulting, why this firm, why now</li><li>Introducción al fit / PEI: cómo empezar a construir tus leadership stories (se desarrollan en el pre-work en vídeo y se practican en la mock final)</li></ul>
+            </li>
+            <li class="session-topic">
+              <div class="session-topic-title">Application Timelines & Networking</div>
+              <ul><li>Calendario de procesos: cuándo abren las aplicaciones de cada firma</li><li>Internship, off-cycle y full-time: qué encaja con tu momento académico</li><li>Cómo planificar la preparación hacia atrás desde las deadlines clave</li><li>Networking con consultores: coffee chats, informational interviews y cómo pedir una referral</li></ul>
             </li>
           </ul>
         </div>
@@ -623,23 +530,19 @@
       <div class="session-item">
         <button class="session-toggle" onclick="toggle(this)">
           <span class="session-num">S2</span>
-          <span class="session-title">Fit Interview</span>
-          <span class="session-dur">2.5h</span>
+          <span class="session-title">Online Tests & Screening</span>
+          <span class="session-dur">2h</span>
           <div class="session-chevron"></div>
         </button>
         <div class="session-body">
           <ul class="session-topics">
             <li class="session-topic">
-              <div class="session-topic-title">Metodología STAR en profundidad</div>
-              <ul><li>Cómo construir una leadership story convincente en 2 minutos</li><li>Banco de historias: impacto, fracaso, liderazgo, trabajo en equipo</li></ul>
+              <div class="session-topic-title">Tests por firma</div>
+              <ul><li>McKinsey Solve (Ecosystem + Redrock): formato, habilidades evaluadas, práctica</li><li>BCG Potential Test: estructura, timing, errores frecuentes</li><li>Bain Online Assessment: cómo prepararlo</li></ul>
             </li>
             <li class="session-topic">
-              <div class="session-topic-title">Preguntas clave de consulting</div>
-              <ul><li>"Walk me through your resume" — estructura y tempo</li><li>"Why consulting?", "Why this firm?", "Why this office?"</li><li>Preguntas trampa y cómo manejarlas</li></ul>
-            </li>
-            <li class="session-topic">
-              <div class="session-topic-title">Práctica con feedback</div>
-              <ul><li>Mock fit interview en parejas + corrección grupal con consultor</li></ul>
+              <div class="session-topic-title">Estrategia general</div>
+              <ul><li>Cuánto tiempo dedicar y cuándo empezar</li><li>Herramientas y recursos de práctica recomendados</li></ul>
             </li>
           </ul>
         </div>
@@ -698,19 +601,19 @@
       <div class="session-item">
         <button class="session-toggle" onclick="toggle(this)">
           <span class="session-num">S5</span>
-          <span class="session-title">Networking + Application Strategy</span>
-          <span class="session-dur">2.5h</span>
+          <span class="session-title">Case Interview III — Casos Avanzados</span>
+          <span class="session-dur">3h</span>
           <div class="session-chevron"></div>
         </button>
         <div class="session-body">
           <ul class="session-topics">
             <li class="session-topic">
-              <div class="session-topic-title">Networking efectivo con consultores</div>
-              <ul><li>Cómo llegar a un consultor en LinkedIn sin parecer desesperado</li><li>Estructura de un coffee chat: qué preguntar, qué no</li><li>Cómo pedir una referral correctamente</li></ul>
+              <div class="session-topic-title">Casos sectoriales</div>
+              <ul><li>Tech: estrategia de producto, pricing, expansión</li><li>Healthcare: regulación, go-to-market, M&A farmacéutico</li><li>Private Equity: deal thesis, value creation plan</li></ul>
             </li>
             <li class="session-topic">
-              <div class="session-topic-title">Estrategia de aplicación</div>
-              <ul><li>Cómo elegir firma y oficina según tu perfil</li><li>Timeline: cuándo aplicar, cuándo empezar a prepararse</li><li>Gestión de múltiples procesos en paralelo</li></ul>
+              <div class="session-topic-title">Técnicas avanzadas</div>
+              <ul><li>Casos con doble entrevistador: cómo manejar dos evaluadores</li><li>Debrief grupal: feedback colectivo sobre errores del grupo</li></ul>
             </li>
           </ul>
         </div>
@@ -727,56 +630,10 @@
           <ul class="session-topics">
             <li class="session-topic">
               <div class="session-topic-title">Simulación completa con consultores reales</div>
-              <ul><li>Ronda 1: Fit interview completo + feedback detallado</li><li>Ronda 2: Case interview completo + feedback detallado</li><li>Sesión de clausura: Q&A con los consultores, consejos finales</li></ul>
+              <ul><li>Ronda 1: Fit interview / PEI completo — sobre las leadership stories preparadas en el pre-work + feedback detallado</li><li>Ronda 2: Case interview completo + feedback detallado</li><li>Sesión de clausura: Q&A con los consultores, consejos finales</li></ul>
             </li>
           </ul>
           <p style="font-size:12px;color:var(--text-muted);margin-top:12px;">*Con consultores de McKinsey, BCG, Bain y otras firmas top tier</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="sessions-block fade-in">
-      <div class="sessions-block-label extra">Opción B — 2 sesiones adicionales</div>
-
-      <div class="session-item">
-        <button class="session-toggle" onclick="toggle(this)">
-          <span class="session-num">+</span>
-          <span class="session-title">Online Tests & Screening <span class="new-pill">Nuevo</span></span>
-          <span class="session-dur">2h</span>
-          <div class="session-chevron"></div>
-        </button>
-        <div class="session-body">
-          <ul class="session-topics">
-            <li class="session-topic">
-              <div class="session-topic-title">Tests por firma</div>
-              <ul><li>McKinsey Solve (Imbellus): formato, habilidades evaluadas, práctica</li><li>BCG Potential Test: estructura, timing, errores frecuentes</li><li>Bain Online Assessment: cómo prepararlo</li></ul>
-            </li>
-            <li class="session-topic">
-              <div class="session-topic-title">Estrategia general</div>
-              <ul><li>Cuánto tiempo dedicar y cuándo empezar</li><li>Herramientas y recursos de práctica recomendados</li></ul>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="session-item">
-        <button class="session-toggle" onclick="toggle(this)">
-          <span class="session-num">+</span>
-          <span class="session-title">Case Interview III — Casos Avanzados <span class="new-pill">Nuevo</span></span>
-          <span class="session-dur">3h</span>
-          <div class="session-chevron"></div>
-        </button>
-        <div class="session-body">
-          <ul class="session-topics">
-            <li class="session-topic">
-              <div class="session-topic-title">Casos sectoriales</div>
-              <ul><li>Tech: estrategia de producto, pricing, expansión</li><li>Healthcare: regulación, go-to-market, M&A farmacéutico</li><li>Private Equity: deal thesis, value creation plan</li></ul>
-            </li>
-            <li class="session-topic">
-              <div class="session-topic-title">Técnicas avanzadas</div>
-              <ul><li>Casos con doble entrevistador: cómo manejar dos evaluadores</li><li>Debrief grupal: feedback colectivo sobre errores del grupo</li></ul>
-            </li>
-          </ul>
         </div>
       </div>
     </div>
@@ -805,7 +662,7 @@
     </div>
 
     <div class="sessions-block fade-in">
-      <div class="sessions-block-label" style="color:var(--gold)">Opción A — 6 sesiones base (incluidas en ambas opciones)</div>
+      <div class="sessions-block-label" style="color:var(--gold)">El programa · 6 sesiones</div>
 
       <div class="session-item">
         <button class="session-toggle" onclick="toggle(this)">
@@ -821,8 +678,12 @@
               <ul><li>Estructura del banco: front, middle, back office</li><li>Las divisiones: M&A, ECM, DCM, LevFin, Restructuring, S&T, Research</li><li>Bulge brackets vs boutiques vs regional banks</li><li>Career path: analyst (2–3 años) → associate → VP → director → MD</li><li>Procesos: Spring Week, Summer Internship, Full-time</li></ul>
             </li>
             <li class="session-topic">
-              <div class="session-topic-title">Marca Personal para IB</div>
-              <ul><li>CV para finance: achievement-oriented, deal experience, formato correcto</li><li>Cover Letter para IB: por qué este banco, por qué este grupo</li></ul>
+              <div class="session-topic-title">Marca Personal + Storytelling</div>
+              <ul><li>CV para finance: achievement-oriented, deal experience, formato correcto</li><li>Cover Letter para IB: por qué este banco, por qué este grupo</li><li>Tu narrativa: why IB, why this bank, why this group</li><li>Introducción al fit y al market awareness: cómo empezar a seguir deals y mercados (se desarrolla en el pre-work en vídeo y se practica en la mock final)</li></ul>
+            </li>
+            <li class="session-topic">
+              <div class="session-topic-title">Networking & Spring Week</div>
+              <ul><li>Spring Week: cómo aplicar y qué esperan ver — la puerta de entrada en Europa</li><li>Informational interviews y referrals: cómo conseguirlas y aprovecharlas</li></ul>
             </li>
           </ul>
         </div>
@@ -831,6 +692,27 @@
       <div class="session-item">
         <button class="session-toggle" onclick="toggle(this)">
           <span class="session-num">S2</span>
+          <span class="session-title">Online Tests & Screening</span>
+          <span class="session-dur">2h</span>
+          <div class="session-chevron"></div>
+        </button>
+        <div class="session-body">
+          <ul class="session-topics">
+            <li class="session-topic">
+              <div class="session-topic-title">Tests de selección</div>
+              <ul><li>Numerical reasoning: formato, timing, práctica con ejercicios reales</li><li>Verbal reasoning y Situational Judgment Tests</li><li>HireVue: cómo preparar respuestas en formato vídeo</li></ul>
+            </li>
+            <li class="session-topic">
+              <div class="session-topic-title">Flash Technical Questions — diagnóstico inicial</div>
+              <ul><li>Ronda cronometrada de baseline: para ver de dónde partís antes de las sesiones técnicas</li><li>Ejemplos: "Walk me through a DCF", "What is EBITDA?", "Why is $1 of D&A tax beneficial?"</li><li>Las respuestas modelo se desarrollan en Técnicas I–III (S3–S5)</li></ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="session-item">
+        <button class="session-toggle" onclick="toggle(this)">
+          <span class="session-num">S3</span>
           <span class="session-title">Técnicas I — Fundamentos Financieros</span>
           <span class="session-dur">3h</span>
           <div class="session-chevron"></div>
@@ -851,7 +733,7 @@
 
       <div class="session-item">
         <button class="session-toggle" onclick="toggle(this)">
-          <span class="session-num">S3</span>
+          <span class="session-num">S4</span>
           <span class="session-title">Técnicas II — Valoración</span>
           <span class="session-dur">3h</span>
           <div class="session-chevron"></div>
@@ -876,7 +758,7 @@
 
       <div class="session-item">
         <button class="session-toggle" onclick="toggle(this)">
-          <span class="session-num">S4</span>
+          <span class="session-num">S5</span>
           <span class="session-title">Técnicas III — M&A y LBO</span>
           <span class="session-dur">3h</span>
           <div class="session-chevron"></div>
@@ -897,27 +779,6 @@
 
       <div class="session-item">
         <button class="session-toggle" onclick="toggle(this)">
-          <span class="session-num">S5</span>
-          <span class="session-title">Fit Interview + Networking</span>
-          <span class="session-dur">2.5h</span>
-          <div class="session-chevron"></div>
-        </button>
-        <div class="session-body">
-          <ul class="session-topics">
-            <li class="session-topic">
-              <div class="session-topic-title">Fit Interview para IB</div>
-              <ul><li>"Walk me through your resume" masterclass</li><li>"Why IB?", "Why this bank?", "Why this group?" — cómo diferenciarse</li><li>Market awareness: cómo hablar de deals y mercados actuales</li></ul>
-            </li>
-            <li class="session-topic">
-              <div class="session-topic-title">Networking para IB</div>
-              <ul><li>Informational interviews: cómo conseguirlas y aprovecharlas</li><li>Spring Week: cómo aplicar y qué esperan ver</li><li>Referrals: cómo pedirlas de forma apropiada</li></ul>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="session-item">
-        <button class="session-toggle" onclick="toggle(this)">
           <span class="session-num">S6</span>
           <span class="session-title">Mock Interviews — Superday Simulation*</span>
           <span class="session-dur">3h</span>
@@ -927,60 +788,10 @@
           <ul class="session-topics">
             <li class="session-topic">
               <div class="session-topic-title">Simulación completa con banqueros reales</div>
-              <ul><li>Ronda 1: Fit interview completo + feedback detallado</li><li>Ronda 2: Technical interview (accounting, valoración, M&A) + feedback</li><li>Sesión de clausura: Q&A con los banqueros, consejos finales</li></ul>
+              <ul><li>Ronda 1: Fit interview completo — sobre tu narrativa y market awareness preparados en el pre-work + feedback detallado</li><li>Ronda 2: Technical interview (accounting, valoración, M&A) + feedback</li><li>Sesión de clausura: Q&A con los banqueros, consejos finales</li></ul>
             </li>
           </ul>
           <p style="font-size:12px;color:var(--text-muted);margin-top:12px;">*Con banqueros de J.P. Morgan, Morgan Stanley, Goldman Sachs, Citi y otras firmas</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="sessions-block fade-in">
-      <div class="sessions-block-label extra">Opción B — 2 sesiones adicionales</div>
-
-      <div class="session-item">
-        <button class="session-toggle" onclick="toggle(this)">
-          <span class="session-num">+</span>
-          <span class="session-title">Las Divisiones en Profundidad <span class="new-pill">Nuevo</span></span>
-          <span class="session-dur">3h</span>
-          <div class="session-chevron"></div>
-        </button>
-        <div class="session-body">
-          <ul class="session-topics">
-            <li class="session-topic">
-              <div class="session-topic-title">M&A Advisory</div>
-              <ul><li>Deal process completo: pitch → mandate → due diligence → signing → closing</li><li>Qué hace un analyst en M&A día a día</li></ul>
-            </li>
-            <li class="session-topic">
-              <div class="session-topic-title">ECM, DCM, LevFin y Restructuring</div>
-              <ul><li>ECM: IPOs, follow-ons, block trades, convertibles</li><li>DCM: investment grade bonds vs high yield, loan markets</li><li>LevFin: financiación de LBOs, covenants, relación con sponsors</li><li>Restructuring: out-of-court vs in-court, por qué es contra-cíclico</li></ul>
-            </li>
-            <li class="session-topic">
-              <div class="session-topic-title">Testimonios de banqueros por división</div>
-              <ul><li>Un profesional de cada área explica su día a día y el proceso de selección</li></ul>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="session-item">
-        <button class="session-toggle" onclick="toggle(this)">
-          <span class="session-num">+</span>
-          <span class="session-title">Online Tests + HireVue <span class="new-pill">Nuevo</span></span>
-          <span class="session-dur">2h</span>
-          <div class="session-chevron"></div>
-        </button>
-        <div class="session-body">
-          <ul class="session-topics">
-            <li class="session-topic">
-              <div class="session-topic-title">Tests de selección</div>
-              <ul><li>Numerical reasoning: formato, timing, práctica con ejercicios reales</li><li>Verbal reasoning y Situational Judgment Tests</li><li>HireVue: cómo preparar respuestas en formato vídeo</li></ul>
-            </li>
-            <li class="session-topic">
-              <div class="session-topic-title">Flash Technical Questions</div>
-              <ul><li>Ronda cronometrada: 60 segundos por respuesta</li><li>Ejemplos: "Walk me through a DCF", "What is EBITDA?", "Why is $1 of D&A tax beneficial?"</li></ul>
-            </li>
-          </ul>
         </div>
       </div>
     </div>
@@ -1089,60 +900,35 @@
   <div class="container">
     <div class="fade-in">
       <span class="section-label">Propuesta económica</span>
-      <h2 class="section-title">Inversión por opción</h2>
-      <p class="section-sub">Ambas opciones incluyen los dos tracks, la plataforma educativa, el profesorado y 1 año de membresía Nova para los alumnos.</p>
+      <h2 class="section-title">La inversión</h2>
+      <p class="section-sub">Una propuesta única que incluye los dos tracks, la plataforma educativa, el profesorado y 1 año de membresía Nova para los alumnos.</p>
     </div>
-    <div class="pricing-table-wrap fade-in">
-      <table class="pricing-table">
-        <thead>
-          <tr>
-            <th>Opción</th>
-            <th>Precio</th>
-            <th>Sesiones</th>
-            <th>Horas</th>
-            <th>Incluye</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <strong style="font-family:'DM Sans',sans-serif;font-size:16px;">Specialized</strong><br>
-              <span style="font-size:13px;color:var(--text-muted)">2 tracks × 6 sesiones</span>
-            </td>
-            <td><div class="price-amount price-standard">26.000 €</div></td>
-            <td style="color:var(--text-primary);font-weight:600;">12</td>
-            <td style="color:var(--text-muted);">~32h</td>
-            <td>
-              <ul class="includes-list">
-                <li>Hasta 25 alumnos pre-seleccionados por CEU por track</li>
-                <li>Gestión del profesorado y pago a ponentes</li>
-                <li>Materiales, presentaciones y guidebooks por track</li>
-                <li>Pre-work en vídeo + plataforma educativa Nova</li>
-                <li>NPS, análisis y sesión de clausura</li>
-                <li>Fast track de nominación a Nova para todos los alumnos</li>
-              </ul>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <strong style="font-family:'DM Sans',sans-serif;font-size:16px;">Premium</strong><br>
-              <span style="font-size:13px;color:var(--text-muted)">2 tracks × 8 sesiones</span>
-            </td>
-            <td><div class="price-amount price-premium">34.000 €</div></td>
-            <td style="color:var(--text-primary);font-weight:600;">16</td>
-            <td style="color:var(--text-muted);">~42h</td>
-            <td>
-              <ul class="includes-list">
-                <li>Todo lo incluido en Specialized</li>
-                <li>Sesión de online tests por track</li>
-                <li>Sesión de networking y application strategy por track</li>
-                <li>Casos sectoriales avanzados (Consultoría)</li>
-                <li>Sesión entera de divisiones bancarias (IB)</li>
-              </ul>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="pricing-wrap fade-in">
+      <div class="pricing-card">
+        <div class="pricing-card-head">
+          <div>
+            <div class="pricing-card-name">Talentum Business Specialized</div>
+            <div class="pricing-card-meta">2 tracks × 6 sesiones · 12 sesiones totales · ~32 horas de programa</div>
+          </div>
+          <div>
+            <div class="pricing-card-price">26.000 €</div>
+            <div class="pricing-card-price-note">Hasta 25 alumnos pre-seleccionados por track</div>
+          </div>
+        </div>
+        <div class="pricing-card-body">
+          <div class="pricing-card-body-label">Qué incluye</div>
+          <ul class="includes-list">
+            <li>Dos tracks completamente independientes y especializados</li>
+            <li>Gestión del profesorado y pago a ponentes</li>
+            <li>Sesión de mock interviews con profesionales reales en cada track</li>
+            <li>Materiales, presentaciones y guidebooks por track</li>
+            <li>Pre-work en vídeo + plataforma educativa Nova</li>
+            <li>NPS, análisis y sesión de clausura</li>
+            <li>Hasta 25 alumnos pre-seleccionados por CEU por track</li>
+            <li>Fast track de nominación a Nova para todos los alumnos</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>
